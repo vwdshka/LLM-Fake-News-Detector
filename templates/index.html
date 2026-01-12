@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detector</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800 font-sans">
+
+    <div class="container mx-auto px-4 py-12 max-w-4xl">
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-extrabold text-slate-900 mb-2">
+                Multi-Model Fake News Detector
+            </h1>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+            <form method="POST" action="/">
+                <div class="mb-4">
+                    <label for="news_text" class="block text-sm font-semibold text-slate-700 mb-2">Article Text</label>
+                    <textarea 
+                        name="news_text" 
+                        id="news_text" 
+                        rows="6" 
+                        class="w-full p-4 rounded-lg border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-y text-slate-700 placeholder-slate-400"
+                        placeholder="Paste the news article text here to analyze..."
+                    >{{ original_text }}</textarea>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors flex items-center justify-center gap-2">
+                     Check if the article is credible or fake.
+                </button>
+            </form>
+            
+            {% if error_message %}
+            <div class="mt-4 p-4 bg-yellow-50 text-yellow-800 rounded-lg border border-yellow-200 flex items-center">
+                <i class="fa-solid fa-hourglass-start mr-3"></i> {{ error_message }}
+            </div>
+            {% endif %}
+        </div>
+
+        {% if results and not error_message %}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Baseline Card -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden border-t-4 border-gray-400">
+                <div class="p-6">
+                    <div class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-1">Baseline</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">Scikit-Learn</h3>
+                    <div class="flex items-center justify-between">
+                        <span class="text-2xl font-bold {% if results.baseline.label == 'FAKE NEWS' %}text-red-600{% else %}text-green-600{% endif %}">
+                            {{ results.baseline.label }}
+                        </span>
+                        <span class="text-sm font-medium bg-slate-100 px-2 py-1 rounded">{{ results.baseline.conf }}%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BERT Card -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden border-t-4 border-indigo-500">
+                <div class="p-6">
+                    <div class="text-xs font-bold text-indigo-500 uppercase tracking-wide mb-1">Transformer</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">BERT</h3>
+                    <div class="flex items-center justify-between">
+                        <span class="text-2xl font-bold {% if results.bert.label == 'FAKE NEWS' %}text-red-600{% else %}text-green-600{% endif %}">
+                            {{ results.bert.label }}
+                        </span>
+                        <span class="text-sm font-medium bg-slate-100 px-2 py-1 rounded">{{ results.bert.conf }}%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LSTM Card -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden border-t-4 border-orange-500">
+                <div class="p-6">
+                    <div class="text-xs font-bold text-orange-500 uppercase tracking-wide mb-1">Deep Learning</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">TensorFlow LSTM</h3>
+                    <div class="flex items-center justify-between">
+                        <span class="text-2xl font-bold {% if results.lstm.label == 'FAKE NEWS' %}text-red-600{% else %}text-green-600{% endif %}">
+                            {{ results.lstm.label }}
+                        </span>
+                        <span class="text-sm font-medium bg-slate-100 px-2 py-1 rounded">{{ results.lstm.conf }}%</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        {% endif %}
+
+    </div>
+</body>
+</html>

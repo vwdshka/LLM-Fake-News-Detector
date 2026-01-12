@@ -1,0 +1,31 @@
+# Ignore the venv folder
+venv/
+env/
+.env
+
+# Ignore Python compiled files
+__pycache__/
+*.pyc
+
+# Ignore Heavy Dataset Files
+data/
+*.csv
+*.xlsx
+*.zip
+
+#Ignore VS Code Settings
+.vscode/
+
+# Ignore Jupyter Notebook Checkpoints
+.ipynb_checkpoints/
+
+# Ignore OS generated files
+.DS_Store
+Thumbs.db
+
+# Ignore the specific heavy BERT folder
+models/bert_fake_news/
+models_fixed/bert_fake_news/
+*.safetensors
+*.bin
+
